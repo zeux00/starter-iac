@@ -1,0 +1,7 @@
+components/azure/files
+terraform.tfstate
+terraform.tfstate.backup
+.terraform.lock.hcl
+.terraform/
+.DS_Store
+.tfvars

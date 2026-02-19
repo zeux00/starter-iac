@@ -34,6 +34,10 @@ terraform {
 			source = "hashicorp/http"
 			version = "3.5.0"
 		}
+		github = {
+			source = "integrations/github"
+			version = "6.11.1"
+		}
 	}
 
 	backend "azurerm" {}
@@ -46,6 +50,9 @@ provider "azurerm" {
 
 	features {}
 }
+
+# Provider Github
+provider "github" {}
 
 # Azure Module
 module "azure" {

@@ -28,7 +28,7 @@ resource "azurerm_storage_container" "backend_container" {
 resource "azurerm_storage_blob" "frontend_upload" {
 	for_each = fileset("${path.module}/files/frontend","**/*")
 
-	depends_on = [null_resource.unzipped_frontend_artifact,azurerm_storage_account_static_website.frontend_static_website]
+	depends_on = [null_resource.unzipped_frontend_artifact,azurerm_storage_account_static_website.frontend_static_website,azurerm_role_assignment.current_user_storage_blob_owner]
 
 	name = each.value
 	storage_account_name = azurerm_storage_account.frontend_storage_account.name
@@ -53,9 +53,9 @@ resource "azurerm_storage_blob" "frontend_upload" {
 
 # Backend file upload
 resource "azurerm_storage_blob" "backend_upload" {
-	depends_on = [azurerm_storage_account.frontend_storage_account,local_file.backend_zip]
+	depends_on = [azurerm_storage_account.frontend_storage_account,local_file.backend_zip,azurerm_role_assignment.current_user_storage_blob_owner]
 
-	name = "starter-backend.zip"
+	name = "released-package.zip"
 	storage_account_name = azurerm_storage_account.frontend_storage_account.name
 	storage_container_name = azurerm_storage_container.backend_container.name
 	type = "Block"

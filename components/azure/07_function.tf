@@ -36,6 +36,24 @@ resource "azurerm_function_app_flex_consumption" "backend_function_app" {
 	site_config {
 		application_insights_connection_string = azurerm_application_insights.application_insights.connection_string
 		application_insights_key = azurerm_application_insights.application_insights.instrumentation_key
+
+		ip_restriction {
+			name = "AllowFrontDoorOnly"
+			service_tag = "AzureFrontDoor.Backend"
+			action = "Allow"
+			priority = 100
+
+			headers {
+				x_azure_fdid = [azurerm_cdn_frontdoor_profile.frontdoor_profile.resource_guid]
+			}
+		}
+
+		ip_restriction {
+			name = "DenyAll"
+			action = "Deny"
+			ip_address = "0.0.0.0/0"
+			priority = 200
+		}
 	}
 
 	app_settings = {

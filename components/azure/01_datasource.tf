@@ -1,6 +1,23 @@
+# Current user information
+data "azurerm_client_config" "current" {}
+
+# GitHub - Frontend release information
+data "github_release" "frontend_release" {
+	repository = "starter-frontend"
+	owner = "zeux00"
+	retrieve_by = "latest"
+}
+
+# GitHub - Backend release information
+data "github_release" "backend_release" {
+	repository = "starter-backend"
+	owner = "zeux00"
+	retrieve_by = "latest"
+}
+
 # GitHub release for frontend
 data "http" "frontend_release" {
-	url = "https://github.com/zeux00/starter-frontend/releases/download/0.0.1-260210160324/starter-frontend.zip"
+	url = [for a in data.github_release.frontend_release.assets : a.url if a.name == "starter-frontend.zip"][0]
 	
 	request_headers = {
 		Accept = "application/octet-stream"
@@ -9,7 +26,7 @@ data "http" "frontend_release" {
 
 # GitHub release for backend
 data "http" "backend_release" {
-	url = "https://github.com/zeux00/starter-backend/releases/download/0.0.2-260211103702/starter-backend.zip"
+	url = [for a in data.github_release.backend_release.assets : a.url if a.name == "starter-backend.zip"][0]
 	
 	request_headers = {
 		Accept = "application/octet-stream"
